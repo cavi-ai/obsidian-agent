@@ -2,17 +2,21 @@ name: ci
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   registry:
-    runs-on: ubuntu-latest
+    runs-on: linux-x64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.x"
+          node-version: "26.x"
       - name: Unit tests
         run: node --test --test-concurrency=1 'scripts/**/*.test.mjs'
       - name: Eval harness tests
