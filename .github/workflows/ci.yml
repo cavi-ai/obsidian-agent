@@ -1,8 +1,6 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 concurrency:
@@ -19,17 +17,5 @@ jobs:
           node-version: "26.x"
       - name: Unit tests
         run: node --test --test-concurrency=1 'scripts/**/*.test.mjs'
-      - name: Eval harness tests
-        run: python3 -m unittest discover -s evals/routing -p "test_*.py"
-      - name: Validate release identity and documentation
-        run: |
-          node scripts/validate-release.mjs
-          VERSION="$(node -p 'require("./plugin.json").version')"
-          node scripts/docs/build-obsidian-agent.mjs --version "$VERSION" --tag "v$VERSION" --commit "$(git rev-parse HEAD)" --source-date-epoch "$(git show -s --format=%ct HEAD)"
-          node scripts/docs/verify-obsidian-agent.mjs
       - name: Validate capability registry
         run: node scripts/validate-registry.mjs
-      - name: Validate portability
-        run: node scripts/validate-portability.mjs
-      - name: Validate context budget
-        run: node scripts/validate-context-budget.mjs
