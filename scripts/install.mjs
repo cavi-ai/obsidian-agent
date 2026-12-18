@@ -13,7 +13,7 @@ import { homedir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const HOSTS = ["claude", "codex", "gemini", "opencode", "agentskills"];
+export const HOSTS = ["claude", "codex", "gemini", "opencode", "agentskills", "antigravity"];
 const SCOPES = ["user", "project"];
 const OWNERSHIP_FILE = ".obsidian-agent-install.json";
 
@@ -23,6 +23,7 @@ const USER_ROOTS = {
   gemini: [".gemini"],
   opencode: [".config", "opencode"],
   agentskills: [".agents"],
+  antigravity: [".gemini", "config"],
 };
 
 const PROJECT_ROOTS = {
@@ -31,6 +32,7 @@ const PROJECT_ROOTS = {
   gemini: [".gemini"],
   opencode: [".opencode"],
   agentskills: [".agents"],
+  antigravity: [".agents"],
 };
 
 const HOST_ARTIFACTS = {
@@ -46,6 +48,7 @@ const HOST_ARTIFACTS = {
   gemini: [["providers/gemini/README.md", "obsidian-agent/README.md"]],
   opencode: [["providers/opencode/README.md", "obsidian-agent/README.md"]],
   agentskills: [["providers/agentskills/README.md", "obsidian-agent/README.md"]],
+  antigravity: [["providers/antigravity/README.md", "obsidian-agent/README.md"]],
 };
 
 function valueAfter(argv, index, option) {

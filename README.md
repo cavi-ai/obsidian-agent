@@ -30,6 +30,7 @@ Obsidian, enables its CLI setting, or changes a vault.
 | Codex | Native marketplace plugin carrying the portable skills | Ask Codex to use an `obsidian-agent` skill |
 | Gemini CLI | Native extension or user/workspace skills | Ask Gemini to activate an `obsidian-agent` skill |
 | OpenCode | Native user/project skills | Ask OpenCode to load an `obsidian-agent` skill |
+| Antigravity | Native user/workspace skills | Ask Antigravity to use an `obsidian-agent` skill |
 | AgentSkills hosts | Portable `SKILL.md` files | Use the host's normal skill invocation |
 
 All hosts receive the capabilities marked `portable: true` in
@@ -62,6 +63,7 @@ directory; pass `--project /absolute/path` to target another project.
 node scripts/install.mjs --host codex --scope user
 node scripts/install.mjs --host gemini --scope project --project /path/to/project
 node scripts/install.mjs --host opencode --scope user
+node scripts/install.mjs --host antigravity --scope user
 node scripts/install.mjs --host agentskills --scope project
 ```
 
@@ -93,7 +95,9 @@ that are not listed in its `.obsidian-agent-install.json` ownership record.
 
 OpenCode installs each skill at
 `~/.config/opencode/skills/<name>/SKILL.md` (user) or
-`.opencode/skills/<name>/SKILL.md` (project). Gemini direct installs use
+`.opencode/skills/<name>/SKILL.md` (project). Antigravity installs each skill at
+`~/.gemini/config/skills/<name>/SKILL.md` (user) or
+`.agents/skills/<name>/SKILL.md` (project). Gemini direct installs use
 `~/.gemini/skills/<name>/SKILL.md` or `.gemini/skills/<name>/SKILL.md`.
 
 To recover or uninstall, inspect that ownership record under the printed

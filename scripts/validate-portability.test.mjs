@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { validatePortability } from "./validate-portability.mjs";
 
 function fixture(files = {}) {
@@ -692,4 +692,40 @@ test("does not flag a CLI command name mentioned after the em dash in a bridge b
   });
 
   assert.deepEqual(validatePortability(root), []);
+});
+
+test("accepts antigravity as a supported declared provider", () => {
+  const root = fixture({
+    "scripts/obsidian-cli.mjs": CLI_HELPER,
+    "plugin.json": JSON.stringify({
+      providers: {
+        antigravity: {
+          native: true,
+          artifact: "providers/antigravity",
+        },
+      },
+    }),
+    "providers/antigravity/README.md": "# Antigravity adapter\n",
+  });
+
+  assert.deepEqual(validatePortability(root), []);
+});
+
+test("repository declares antigravity provider and portable bridged vault-recall skill", () => {
+  const repoRoot = resolve(import.meta.dirname, "..");
+  const manifest = JSON.parse(readFileSync(join(repoRoot, "plugin.json"), "utf8"));
+  assert.deepEqual(manifest.providers.antigravity, {
+    native: true,
+    artifact: "providers/antigravity",
+  });
+
+  const registry = JSON.parse(readFileSync(join(repoRoot, "capabilities.json"), "utf8"));
+  const recall = registry.capabilities.find((cap) => cap.id === "vault-recall");
+  assert.ok(recall, "capabilities.json must declare vault-recall");
+  assert.equal(recall.portable, true);
+  assert.equal(recall.tier, "worker");
+  assert.deepEqual(recall.surfaces, { skill: true, command: false });
+  assert.deepEqual(recall.enhancedBy, ["companion-bridge"]);
+
+  assert.deepEqual(validatePortability(repoRoot), []);
 });
