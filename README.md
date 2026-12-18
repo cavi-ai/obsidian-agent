@@ -25,7 +25,7 @@ Obsidian, enables its CLI setting, or changes a vault.
 ## Host support
 
 This README describes the current source, version **0.3.0**. The
-[CAVI catalog](https://git.cavi-ai.xyz/cavi-ai/plugins/src/branch/main/releases.json) currently
+[CAVI catalog](https://github.com/cavi-ai/plugins/blob/main/releases.json) currently
 pins [v0.1.0](https://github.com/cavi-ai/obsidian-agent/releases/tag/v0.1.0), whose
 catalog packages cover Claude, Codex, OpenCode and AgentSkills. Choose the source
 or released package deliberately; the source support table below does not expand
@@ -175,4 +175,4 @@ installed package version, Obsidian version and a small reproducible example.
 Use sample notes rather than private vault contents. The validation commands
 above describe the checks for a focused pull request.
 
-For vulnerabilities, follow the [organization security policy](https://git.cavi-ai.xyz/cavi-ai/.github/src/branch/main/SECURITY.md).
+For vulnerabilities, follow the [organization security policy](https://github.com/cavi-ai/.github/blob/main/SECURITY.md).
