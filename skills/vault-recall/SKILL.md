@@ -25,8 +25,11 @@ Check backends in order and use the first one available:
 2. **Official Obsidian CLI** (portable baseline).
    Run `obsidian vault=<vault> search query="<topic>" format=json` and read
    every hit you cite in full with `obsidian vault=<vault> read path="<path>"`.
-   If `obsidian` is missing or cannot reach a vault, run
-   `node scripts/obsidian-cli.mjs doctor` and report the setup steps.
+   If `obsidian` is missing, ask the user to install Obsidian 1.12.7 or newer,
+   enable **Command line interface** in Settings → General, and follow the
+   registration prompt. Open a new terminal and run `obsidian version` to verify
+   registration. If the CLI cannot reach the vault, ask the user to open the
+   target vault in Obsidian and retry with its exact vault name.
 
 ## Recall process
 
