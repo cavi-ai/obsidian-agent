@@ -13,7 +13,7 @@ import {
 } from "./install.mjs";
 
 const root = resolve(import.meta.dirname, "..");
-const expectedHosts = ["claude", "codex", "agy", "opencode", "openclaw", "hermes", "agentskills"];
+const expectedHosts = ["claude", "codex", "agy", "opencode", "openclaw", "hermes", "agentskills", "antigravity"];
 
 // Cross-check: the plan is built from the filesystem, so the count comes from the registry.
 const portableSkillCount = JSON.parse(readFileSync(join(root, "capabilities.json"), "utf8"))
@@ -126,6 +126,8 @@ test("native skill hosts plan into their exact discovery roots", () => {
     ["openclaw", "project", join(sandbox, "project")],
     ["hermes", "user", join(sandbox, "home", ".hermes")],
     ["hermes", "project", join(sandbox, "project", ".hermes")],
+    ["antigravity", "user", join(sandbox, "home", ".gemini", "config")],
+    ["antigravity", "project", join(sandbox, "project", ".agents")],
   ];
   for (const [host, scope, expectedRoot] of cases) {
     const plan = buildInstallPlan(root, {
@@ -137,9 +139,40 @@ test("native skill hosts plan into their exact discovery roots", () => {
     assert.equal(plan.destinationRoot, expectedRoot);
     assert.ok(plan.files.some(({ destination }) =>
       destination === join(expectedRoot, "skills", "vault-synthesis", "SKILL.md")));
+    assert.ok(plan.files.some(({ destination }) =>
+      destination === join(expectedRoot, "skills", "vault-recall", "SKILL.md")));
     assert.ok(plan.files.filter(({ source }) => source.includes("/skills/")).every(({ destination }) =>
       destination.startsWith(join(expectedRoot, "skills") + "/")));
     assert.ok(plan.files.every(({ destination }) => !destination.includes("/plugins/obsidian-agent/")));
+  }
+});
+
+test("Antigravity user and project installs require the exact preview hash and write ownership records", () => {
+  const sandbox = mkdtempSync(join(tmpdir(), "obsidian-agent-antigravity-"));
+  const cases = [
+    ["user", join(sandbox, "home", ".gemini", "config")],
+    ["project", join(sandbox, "project", ".agents")],
+  ];
+  for (const [scope, expectedRoot] of cases) {
+    const options = scope === "user"
+      ? { host: "antigravity", scope, home: join(sandbox, "home") }
+      : { host: "antigravity", scope, project: join(sandbox, "project") };
+    const plan = buildInstallPlan(root, options);
+    assert.equal(plan.destinationRoot, expectedRoot);
+    assert.equal(plan.files.filter(({ path }) => path.startsWith("skills/")).length, portableSkillCount);
+    assert.ok(plan.files.some(({ path }) => path === "obsidian-agent/README.md"));
+    assert.throws(() => executeInstallPlan(plan, { confirm: "wrong" }), /preview hash/);
+    const hash = hashInstallPlan(plan);
+    const record = executeInstallPlan(plan, { confirm: hash });
+    assert.equal(record.host, "antigravity");
+    assert.equal(record.scope, scope);
+    assert.equal(record.previewHash, hash);
+    assert.ok(existsSync(join(expectedRoot, "skills", "vault-recall", "SKILL.md")));
+    assert.ok(existsSync(join(expectedRoot, "obsidian-agent", "README.md")));
+    assert.equal(
+      JSON.parse(readFileSync(join(expectedRoot, ".obsidian-agent-install.json"), "utf8")).previewHash,
+      hash,
+    );
   }
 });
 

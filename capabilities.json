@@ -315,6 +315,20 @@
       ]
     },
     {
+      "id": "vault-recall",
+      "tier": "worker",
+      "name": "Vault recall",
+      "description": "Use from any repo to recall relevant notes, research, or clips from the shared Obsidian vault and propose domain relevance curation without a global MCP server.",
+      "portable": true,
+      "surfaces": {
+        "skill": true,
+        "command": false
+      },
+      "enhancedBy": [
+        "companion-bridge"
+      ]
+    },
+    {
       "id": "vault-routines",
       "tier": "harness",
       "name": "Vault routines",
