@@ -24,13 +24,22 @@ Obsidian, enables its CLI setting, or changes a vault.
 
 ## Host support
 
+This README describes the current source, version **0.3.0**. The
+[CAVI catalog](https://github.com/cavi-ai/plugins/blob/main/releases.json) currently
+pins [v0.1.0](https://github.com/cavi-ai/obsidian-agent/releases/tag/v0.1.0), whose
+catalog packages cover Claude, Codex, OpenCode and AgentSkills. Choose the source
+or released package deliberately; the source support table below does not expand
+an older installed package's capabilities.
+
 | Host | Package | Invocation |
 | --- | --- | --- |
 | Claude Code | Native Claude plugin and compatibility commands | `/obsidian-agent:<command>` |
 | Codex | Native marketplace plugin carrying the portable skills | Ask Codex to use an `obsidian-agent` skill |
-| Gemini CLI | Native extension or user/workspace skills | Ask Gemini to activate an `obsidian-agent` skill |
+| Agy | Native plugin carrying the portable skills | Ask Agy to use an `obsidian-agent` skill |
 | OpenCode | Native user/project skills | Ask OpenCode to load an `obsidian-agent` skill |
 | Antigravity | Native user/workspace skills | Ask Antigravity to use an `obsidian-agent` skill |
+| OpenClaw | Native user/workspace skills | Ask OpenClaw to use an `obsidian-agent` skill |
+| Hermes Agent | Native user/project skills | Ask Hermes to use an `obsidian-agent` skill |
 | AgentSkills hosts | Portable `SKILL.md` files | Use the host's normal skill invocation |
 
 All hosts receive the capabilities marked `portable: true` in
@@ -47,23 +56,18 @@ Claude can install the native package from its marketplace:
 /plugin install obsidian-agent@obsidian-agent
 ```
 
-Gemini CLI can install the repository directly as a native extension. Its
-official extension loader discovers the root `skills/` directory:
+For Agy, Antigravity, OpenCode, OpenClaw, Hermes Agent, AgentSkills-compatible
+hosts, or Codex package staging, clone this repository and preview the
+host-specific installation. Project scope defaults to the current directory; pass
+`--project /absolute/path` to target another project.
 
 ```sh
-gemini extensions install https://github.com/cavi-ai/obsidian-agent
-```
-
-For OpenCode, AgentSkills-compatible hosts, a direct Gemini user/workspace
-skill installation, or Codex package staging, clone this repository and preview
-the host-specific installation. Project scope defaults to the current
-directory; pass `--project /absolute/path` to target another project.
-
-```sh
+node scripts/install.mjs --host agy --scope user
 node scripts/install.mjs --host codex --scope user
-node scripts/install.mjs --host gemini --scope project --project /path/to/project
-node scripts/install.mjs --host opencode --scope user
 node scripts/install.mjs --host antigravity --scope user
+node scripts/install.mjs --host opencode --scope project --project /path/to/project
+node scripts/install.mjs --host openclaw --scope user
+node scripts/install.mjs --host hermes --scope user
 node scripts/install.mjs --host agentskills --scope project
 ```
 
@@ -93,17 +97,38 @@ The installer copies only the selected provider metadata, Claude command shims
 when applicable, and canonical portable skills. It refuses to overwrite files
 that are not listed in its `.obsidian-agent-install.json` ownership record.
 
-OpenCode installs each skill at
-`~/.config/opencode/skills/<name>/SKILL.md` (user) or
-`.opencode/skills/<name>/SKILL.md` (project). Antigravity installs each skill at
-`~/.gemini/config/skills/<name>/SKILL.md` (user) or
-`.agents/skills/<name>/SKILL.md` (project). Gemini direct installs use
-`~/.gemini/skills/<name>/SKILL.md` or `.gemini/skills/<name>/SKILL.md`.
+Agy receives a native plugin (`plugin.json` and `skills/`) at
+`~/.gemini/config/plugins/obsidian-agent` (user) or
+`.agents/plugins/obsidian-agent` (project). The other hosts receive one
+`skills/<name>/SKILL.md` per portable skill under their skill root:
+
+| Host | User root | Project root |
+| --- | --- | --- |
+| Antigravity | `~/.gemini/config` | `.agents` |
+| OpenCode | `~/.config/opencode` | `.opencode` |
+| OpenClaw | `~/.openclaw` | the workspace root |
+| Hermes Agent | `~/.hermes` | `.hermes` |
+| AgentSkills | `~/.agents` | `.agents` |
 
 To recover or uninstall, inspect that ownership record under the printed
 destination root and remove only its listed files. Keep the record until the
 last owned file is removed. Vault content and Obsidian settings are never part
 of an install plan.
+
+## Try a read-only source comparison
+
+Choose two existing source notes in a vault you own. Ask your host to use
+`source-digest`, naming the vault and both note paths:
+
+> Compare these two source notes. Return a Markdown table of their claims,
+> supporting evidence and limitations, linking every row to the note you read.
+> Explain agreement and conflict. Do not edit or create vault files.
+
+The [source-digest skill](skills/source-digest/SKILL.md) reads the vault's source
+convention and the selected notes. Look for a comparison table with `[[note]]`
+links and explicit gaps; the result depends on the notes and model. CLI setup
+alone does not establish a successful comparison. Companion's MCP bridge is
+optional for this workflow.
 
 ## CLI and write safety
 
@@ -146,6 +171,11 @@ CAVI Home. Maintainers can exercise the complete
 artifact path with the `Publish product documentation` workflow in dry-run mode;
 non-dry-run delivery requires `CONSUMER_DISPATCH_TOKEN`.
 
-## Credits
+## Help
 
-The repository retains its existing third-party attributions in `NOTICE`.
+[Report a bug](https://github.com/cavi-ai/obsidian-agent/issues) with the host,
+installed package version, Obsidian version and a small reproducible example.
+Use sample notes rather than private vault contents. The validation commands
+above describe the checks for a focused pull request.
+
+For vulnerabilities, follow the [organization security policy](https://github.com/cavi-ai/.github/blob/main/SECURITY.md).

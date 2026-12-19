@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "identity": "obsidian-agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Sasan Sotoodehfar",
     "organization": "CAVI AI",
@@ -22,13 +22,21 @@
       "distribution": "marketplace",
       "direct_install": false
     },
-    "gemini": {
+    "agy": {
       "native": true,
-      "artifact": "providers/gemini"
+      "artifact": "providers/agy"
     },
     "opencode": {
       "native": true,
       "artifact": "providers/opencode"
+    },
+    "openclaw": {
+      "native": true,
+      "artifact": "providers/openclaw"
+    },
+    "hermes": {
+      "native": true,
+      "artifact": "providers/hermes"
     },
     "agentskills": {
       "native": false,

@@ -13,7 +13,7 @@ import {
 } from "./install.mjs";
 
 const root = resolve(import.meta.dirname, "..");
-const expectedHosts = ["claude", "codex", "gemini", "opencode", "agentskills", "antigravity"];
+const expectedHosts = ["claude", "codex", "agy", "opencode", "openclaw", "hermes", "agentskills", "antigravity"];
 
 // Cross-check: the plan is built from the filesystem, so the count comes from the registry.
 const portableSkillCount = JSON.parse(readFileSync(join(root, "capabilities.json"), "utf8"))
@@ -28,7 +28,7 @@ test("every host manifest carries the author identity from plugin.json", () => {
   assert.deepEqual(marketplace.owner, author);
   for (const entry of marketplace.plugins) assert.deepEqual(entry.author, author, entry.name);
 
-  for (const path of [".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
+  for (const path of [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "providers/agy/plugin.json"]) {
     assert.deepEqual(JSON.parse(readFileSync(join(root, path), "utf8")).author, author, path);
   }
 
@@ -49,16 +49,13 @@ test("all provider manifests use the universal identity and no MCP configuration
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".codex-plugin/plugin.json",
-    "gemini-extension.json",
     "plugin.json",
+    "providers/agy/plugin.json",
   ]) {
     const text = readFileSync(join(root, path), "utf8");
     assert.match(text, /obsidian-agent/);
     assert.doesNotMatch(text, /mcpServers|\.mcp\.json|Companion MCP/i);
   }
-  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(root, "gemini-extension.json"), "utf8"))).sort(), [
-    "description", "name", "version",
-  ]);
 });
 
 test("Codex manifest follows the canonical plugin ingestion contract", () => {
@@ -120,13 +117,15 @@ test("dry-run plans stay under the selected user or project host root", () => {
   }
 });
 
-test("OpenCode and Gemini plans use their exact native skill discovery roots", () => {
+test("native skill hosts plan into their exact discovery roots", () => {
   const sandbox = mkdtempSync(join(tmpdir(), "obsidian-agent-native-roots-"));
   const cases = [
     ["opencode", "user", join(sandbox, "home", ".config", "opencode")],
     ["opencode", "project", join(sandbox, "project", ".opencode")],
-    ["gemini", "user", join(sandbox, "home", ".gemini")],
-    ["gemini", "project", join(sandbox, "project", ".gemini")],
+    ["openclaw", "user", join(sandbox, "home", ".openclaw")],
+    ["openclaw", "project", join(sandbox, "project")],
+    ["hermes", "user", join(sandbox, "home", ".hermes")],
+    ["hermes", "project", join(sandbox, "project", ".hermes")],
     ["antigravity", "user", join(sandbox, "home", ".gemini", "config")],
     ["antigravity", "project", join(sandbox, "project", ".agents")],
   ];
@@ -174,6 +173,21 @@ test("Antigravity user and project installs require the exact preview hash and w
       JSON.parse(readFileSync(join(expectedRoot, ".obsidian-agent-install.json"), "utf8")).previewHash,
       hash,
     );
+  }
+});
+
+test("Agy plans a native plugin with its manifest and the portable skills", () => {
+  const sandbox = mkdtempSync(join(tmpdir(), "obsidian-agent-agy-plugin-"));
+  const cases = [
+    ["user", join(sandbox, "home", ".gemini", "config", "plugins", "obsidian-agent")],
+    ["project", join(sandbox, "project", ".agents", "plugins", "obsidian-agent")],
+  ];
+  for (const [scope, expectedRoot] of cases) {
+    const plan = buildInstallPlan(root, { host: "agy", scope, home: join(sandbox, "home"), project: join(sandbox, "project") });
+    assert.equal(plan.destinationRoot, expectedRoot);
+    assert.ok(plan.files.some(({ path, source }) => path === "plugin.json" && source.endsWith("providers/agy/plugin.json")));
+    assert.equal(plan.files.filter(({ path }) => path.startsWith("skills/")).length, portableSkillCount);
+    assert.ok(plan.files.every(({ destination }) => destination.startsWith(expectedRoot + "/")));
   }
 });
 
