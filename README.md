@@ -24,7 +24,7 @@ Obsidian, enables its CLI setting, or changes a vault.
 
 ## Host support
 
-This README describes the current source, version **0.3.0**. The
+This README describes the current source, version **0.4.0**. The
 [CAVI catalog](https://github.com/cavi-ai/plugins/blob/main/releases.json) currently
 pins [v0.1.0](https://github.com/cavi-ai/obsidian-agent/releases/tag/v0.1.0), whose
 catalog packages cover Claude, Codex, OpenCode and AgentSkills. Choose the source
