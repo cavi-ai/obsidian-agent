@@ -1,0 +1,31 @@
+name: Notify Claude Obsidian submodule sync
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: notify-companion
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch obsidian-agent-updated to cavi-ai/claude-obsidian
+        env:
+          GH_TOKEN: ${{ secrets.CONSUMER_DISPATCH_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::notice::Skipped Claude Obsidian dispatch because CONSUMER_DISPATCH_TOKEN is not configured."
+            exit 0
+          fi
+          gh api repos/cavi-ai/claude-obsidian/dispatches \
+            -f event_type=obsidian-agent-updated \
+            -f "client_payload[sha]=${SHA}"
