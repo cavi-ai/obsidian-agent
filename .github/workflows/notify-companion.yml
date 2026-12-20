@@ -1,4 +1,4 @@
-name: Notify Companion submodule sync
+name: Notify Claude Obsidian submodule sync
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN}" ]; then
-            echo "::notice::CONSUMER_DISPATCH_TOKEN not configured; cavi-ai/claude-obsidian will pick up this commit on its scheduled sync."
+            echo "::notice::Skipped Claude Obsidian dispatch because CONSUMER_DISPATCH_TOKEN is not configured."
             exit 0
           fi
           gh api repos/cavi-ai/claude-obsidian/dispatches \
