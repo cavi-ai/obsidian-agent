@@ -13,7 +13,7 @@ import { homedir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const HOSTS = ["claude", "codex", "agy", "opencode", "openclaw", "hermes", "agentskills"];
+export const HOSTS = ["claude", "codex", "agy", "opencode", "openclaw", "hermes", "agentskills", "antigravity"];
 const SCOPES = ["user", "project"];
 const OWNERSHIP_FILE = ".obsidian-agent-install.json";
 
@@ -25,6 +25,7 @@ const USER_ROOTS = {
   openclaw: [".openclaw"],
   hermes: [".hermes"],
   agentskills: [".agents"],
+  antigravity: [".gemini", "config"],
 };
 
 const PROJECT_ROOTS = {
@@ -35,6 +36,7 @@ const PROJECT_ROOTS = {
   openclaw: [],
   hermes: [".hermes"],
   agentskills: [".agents"],
+  antigravity: [".agents"],
 };
 
 const HOST_ARTIFACTS = {
@@ -55,6 +57,7 @@ const HOST_ARTIFACTS = {
   openclaw: [["providers/openclaw/README.md", "obsidian-agent/README.md"]],
   hermes: [["providers/hermes/README.md", "obsidian-agent/README.md"]],
   agentskills: [["providers/agentskills/README.md", "obsidian-agent/README.md"]],
+  antigravity: [["providers/antigravity/README.md", "obsidian-agent/README.md"]],
 };
 
 function valueAfter(argv, index, option) {

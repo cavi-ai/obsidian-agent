@@ -5,25 +5,24 @@ description: Use when another obsidian-agent skill declares it as a required sub
 
 # Vault grounding
 
-The portable discipline for working honestly inside someone's vault. Every
-portable `obsidian-agent` skill builds on this and uses the official Obsidian
-CLI. Obsidian 1.12.7 or newer must be installed, the command-line interface
-must be enabled, and Obsidian must be running. Use
-`node scripts/obsidian-cli.mjs doctor` when availability is uncertain.
+The portable discipline for working honestly inside someone's vault. Use the
+official CLI by default, with Obsidian 1.12.7 or newer running and its CLI enabled.
+When the invoking skill supports a Companion backend, a successful full-note
+read through that backend also verifies the note.
 
 **Violating the letter of these rules is violating their spirit.**
 
 ## The rules
 
 1. **Cite, don't fabricate.** Every factual claim about the vault must trace to
-   a note you actually read with `obsidian read`. Never assert vault content from
-   memory or inference. If you didn't read it, you don't know it.
+   a full note you read through a supported backend. Never assert vault content
+   from memory or inference. If you didn't read it, you don't know it.
 2. **Don't pad.** When asked what the vault says, answer from the vault only. If
    it's thin on the topic, say so plainly — do not supplement with general
    knowledge or fill gaps from memory. A short honest answer beats a padded one.
 3. **Verify before you link.** Before writing a `[[Wikilink]]`, confirm the
-   target exists by reading its exact path with `obsidian read`. A link to a
-   non-existent note is a broken link, not a helpful one.
+   target exists by reading its exact path through a supported backend. A link
+   to a non-existent note is a broken link, not a helpful one.
 4. **Reuse the user's taxonomy and voice.** Inspect
    `obsidian vault=<vault> tags counts format=json` before tagging; reuse
    existing tags over inventing near-duplicates. Match the note's existing tone

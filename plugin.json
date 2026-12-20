@@ -41,6 +41,10 @@
     "agentskills": {
       "native": false,
       "artifact": "providers/agentskills"
+    },
+    "antigravity": {
+      "native": true,
+      "artifact": "providers/antigravity"
     }
   }
 }

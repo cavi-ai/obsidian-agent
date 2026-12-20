@@ -37,6 +37,7 @@ an older installed package's capabilities.
 | Codex | Native marketplace plugin carrying the portable skills | Ask Codex to use an `obsidian-agent` skill |
 | Agy | Native plugin carrying the portable skills | Ask Agy to use an `obsidian-agent` skill |
 | OpenCode | Native user/project skills | Ask OpenCode to load an `obsidian-agent` skill |
+| Antigravity | Native user/workspace skills | Ask Antigravity to use an `obsidian-agent` skill |
 | OpenClaw | Native user/workspace skills | Ask OpenClaw to use an `obsidian-agent` skill |
 | Hermes Agent | Native user/project skills | Ask Hermes to use an `obsidian-agent` skill |
 | AgentSkills hosts | Portable `SKILL.md` files | Use the host's normal skill invocation |
@@ -55,14 +56,15 @@ Claude can install the native package from its marketplace:
 /plugin install obsidian-agent@obsidian-agent
 ```
 
-For Agy, OpenCode, OpenClaw, Hermes Agent, AgentSkills-compatible hosts, or
-Codex package staging, clone this repository and preview the host-specific
-installation. Project scope defaults to the current directory; pass
+For Agy, Antigravity, OpenCode, OpenClaw, Hermes Agent, AgentSkills-compatible
+hosts, or Codex package staging, clone this repository and preview the
+host-specific installation. Project scope defaults to the current directory; pass
 `--project /absolute/path` to target another project.
 
 ```sh
 node scripts/install.mjs --host agy --scope user
 node scripts/install.mjs --host codex --scope user
+node scripts/install.mjs --host antigravity --scope user
 node scripts/install.mjs --host opencode --scope project --project /path/to/project
 node scripts/install.mjs --host openclaw --scope user
 node scripts/install.mjs --host hermes --scope user
@@ -102,6 +104,7 @@ Agy receives a native plugin (`plugin.json` and `skills/`) at
 
 | Host | User root | Project root |
 | --- | --- | --- |
+| Antigravity | `~/.gemini/config` | `.agents` |
 | OpenCode | `~/.config/opencode` | `.opencode` |
 | OpenClaw | `~/.openclaw` | the workspace root |
 | Hermes Agent | `~/.hermes` | `.hermes` |
