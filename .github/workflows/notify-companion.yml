@@ -18,12 +18,12 @@ jobs:
     steps:
       - name: Dispatch obsidian-agent-updated to cavi-ai/claude-obsidian
         env:
-          GH_TOKEN: ${{ secrets.COMPANION_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ secrets.CONSUMER_DISPATCH_TOKEN }}
           SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN}" ]; then
-            echo "::notice::COMPANION_DISPATCH_TOKEN not configured; cavi-ai/claude-obsidian will pick up this commit on its scheduled sync."
+            echo "::notice::CONSUMER_DISPATCH_TOKEN not configured; cavi-ai/claude-obsidian will pick up this commit on its scheduled sync."
             exit 0
           fi
           gh api repos/cavi-ai/claude-obsidian/dispatches \
