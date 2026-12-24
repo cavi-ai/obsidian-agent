@@ -134,7 +134,9 @@ export function buildInstallPlan(sourceRoot, options) {
   const artifacts = [...HOST_ARTIFACTS[options.host]];
   for (const skillPath of portableSkillFiles(source)) artifacts.push([skillPath, skillPath]);
   if (options.host === "claude") {
-    for (const commandPath of collectFiles(source, "commands")) artifacts.push([commandPath, commandPath]);
+    for (const directory of ["commands", ".claude-plugin/commands", ".claude-plugin/skills"]) {
+      for (const filePath of collectFiles(source, directory)) artifacts.push([filePath, filePath]);
+    }
   }
 
   const files = artifacts.sort((left, right) => left[1].localeCompare(right[1])).map(([sourcePath, path]) => ({
