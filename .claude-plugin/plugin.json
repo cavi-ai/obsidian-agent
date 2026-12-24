@@ -10,7 +10,7 @@
   "homepage": "https://github.com/cavi-ai/obsidian-agent",
   "license": "MIT",
   "skills": "./.claude-plugin/skills/",
-  "commands": "./.claude-plugin/commands/",
+  "commands": ["./commands/", "./.claude-plugin/commands/"],
   "keywords": [
     "obsidian",
     "agent-skills",
