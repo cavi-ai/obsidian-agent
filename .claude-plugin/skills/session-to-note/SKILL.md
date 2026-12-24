@@ -7,9 +7,8 @@ portable: false
 # Session → note
 
 > **Claude adapter only.** Transcript discovery and parsing depend on Claude's
-> private session layout and plugin-root environment. The official Obsidian CLI
-> does not expose host transcripts. Keep this skill out of universal capability
-> lists and move it into the dedicated Claude adapter.
+> private session layout. The official Obsidian CLI
+> does not expose host transcripts.
 
 Distill the current Claude session into ONE consolidated vault note — the ideas,
 decisions, and conclusions you'd remember walking out of a meeting, not a
@@ -22,7 +21,7 @@ keystroke log.
 1. **Get clean turns.** Locate the active session transcript (`.jsonl`, under
    `~/.claude/projects/<encoded-cwd>/`) and run the bundled parser to strip
    thinking, tool calls/results, and harness noise:
-   `node "${CLAUDE_PLUGIN_ROOT}/skills/session-to-note/scripts/parse-transcript.mjs" <transcript.jsonl>`
+   `node "<skill-dir>/scripts/parse-transcript.mjs" <transcript.jsonl>`
 2. **Distill, don't transcribe.** From the clean turns, extract: the goal, key
    decisions, what was built/changed, open questions, and the few durable ideas
    worth keeping. Drop chatter. Aim for a note a reader understands in a minute.

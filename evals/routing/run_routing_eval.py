@@ -46,6 +46,10 @@ def stage_plugin(skills_dir: Path, plugin_root: Path, vault_dir: Path | None = N
     # marketplace.json describes the catalog, not the plugin; a staged plugin dir is not a marketplace.
     shutil.copy2(manifest, plugin / ".claude-plugin" / "plugin.json")
     shutil.copytree(commands_dir, plugin / "commands")
+    for part in ("commands", "skills"):
+        adapter = plugin_root / ".claude-plugin" / part
+        if adapter.is_dir():
+            shutil.copytree(adapter, plugin / ".claude-plugin" / part)
     dest = plugin / "skills"
     dest.mkdir()
     for entry in sorted(skills_dir.iterdir()):

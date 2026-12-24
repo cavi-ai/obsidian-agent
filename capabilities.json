@@ -240,17 +240,6 @@
       }
     },
     {
-      "id": "session-to-note",
-      "tier": "worker",
-      "name": "Session → note",
-      "description": "Use when distilling or saving a Claude session into the Obsidian vault, capturing what was decided or learned in a session, or turning session memory into a persistent, linked knowledge note.",
-      "portable": false,
-      "surfaces": {
-        "skill": true,
-        "command": "[optional note title]"
-      }
-    },
-    {
       "id": "source-digest",
       "tier": "orchestrator",
       "name": "Source digest",
