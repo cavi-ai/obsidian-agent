@@ -16,19 +16,19 @@ CLI setting, or touches a vault.
 ## `install.mjs`
 
 ```sh
-node scripts/install.mjs --host <host> --scope <scope> [--project <path>] [--confirm]
+node scripts/install.mjs --host <host> --scope <scope> [--project <path>] [--confirm <preview-hash>]
 ```
 
 | Flag | Values | Meaning |
 | --- | --- | --- |
-| `--host` | `claude`, `codex`, `agy`, `opencode`, `openclaw`, `hermes`, `agentskills` | Target host to stage. Required. |
+| `--host` | `claude`, `codex`, `agy`, `antigravity`, `opencode`, `openclaw`, `hermes`, `agentskills` | Target host to stage. Required. |
 | `--scope` | `user`, `project` | Install for the user, or stage into a project. Required. |
 | `--project` | absolute path | Project root for `--scope project`. Defaults to the current directory. |
-| `--confirm` | — | Apply the plan. Without it the command is a dry run. |
+| `--dry-run` | flag | Preview destinations. This is the default when `--confirm` is omitted. |
+| `--confirm` | exact preview hash | Apply the matching plan. Takes precedence over `--dry-run` in either flag order. |
 
-By default every invocation is a **dry run**: it prints each destination and a
-content-bound plan and changes nothing. Add `--confirm` to write the staged
-package.
+Review the destination and file list in the preview. Repeat the same command
+with `--confirm <preview-hash>` to stage the reviewed package.
 
 An install plan can never escape the selected host root — the installer rejects
 any plan whose destination would fall outside it.

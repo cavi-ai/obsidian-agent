@@ -10,8 +10,6 @@ official CLI by default, with Obsidian 1.12.7 or newer running and its CLI enabl
 When the invoking skill supports a Companion backend, a successful full-note
 read through that backend also verifies the note.
 
-**Violating the letter of these rules is violating their spirit.**
-
 ## The rules
 
 1. **Cite, don't fabricate.** Every factual claim about the vault must trace to
@@ -36,14 +34,11 @@ read through that backend also verifies the note.
    callouts, wikilinks, and fenced Mermaid diagrams when they improve the
    result; do not require a host-specific renderer.
 
-## Red flags — STOP
+## Managed notes
 
-- About to write a fact about the vault you didn't read → read it first.
-- About to write `[[X]]` without confirming X exists → read the target first.
-- About to replace a note → show the complete diff and confirm first.
-- Inventing a new tag when a similar one exists → reuse the existing tag.
-- About to use `create ... overwrite` without explicit replacement approval →
-  stop.
+Keep typed research records out of generic edits, normalization, moves and
+deduplication. Use their owning tools. Stop on a denied write or mismatched
+readback. Never retry via another writer or create a numbered copy.
 
 ## Quick reference
 
@@ -64,5 +59,8 @@ read through that backend also verifies the note.
 If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
+
+Check each tool's schema. Send named JSON arguments. Follow nextCursor.
+Similarity matches are leads. Fall back to CLI discovery if the index is off.
 
 - Find notes on a topic: `vault_search` query=<query> type=<type> project=<project> tag=<tag> — replaces the plain-text `search` row above when a typed, project, or tagged scope narrows the grounding search.

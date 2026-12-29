@@ -61,4 +61,4 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Find candidates: `related_notes` path=<path>, limit 15 — replaces the phrase search in step 1.
+- Use `related_notes` with path and limit 15 to supplement the phrase search. Check both sets before proposing a merge.

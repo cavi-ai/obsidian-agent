@@ -12,6 +12,7 @@ shared `skills/` directory.
 | Codex | Self-contained marketplace package | `.codex-plugin/plugin.json`, `./skills/`, and exactly the portable skills. Staged, not activated. |
 | Agy | Native plugin | `plugin.json` and `skills/` at `~/.gemini/config/plugins/obsidian-agent` (user) or `.agents/plugins/obsidian-agent` (project). |
 | OpenCode | User or project skills | Portable skills installed into the OpenCode skill roots. |
+| Antigravity | User or workspace skills | Portable skills staged by the Antigravity adapter. |
 | OpenClaw | User or workspace skills | Portable skills installed under `~/.openclaw/skills` or the workspace `skills/`. |
 | Hermes Agent | User or project skills | Portable skills installed under `~/.hermes/skills` or `.hermes/skills`. |
 | AgentSkills hosts | Portable `SKILL.md` files | The lowest-common-denominator package; invoked through the host's normal skill mechanism. |
@@ -19,7 +20,8 @@ shared `skills/` directory.
 ## Staging with the installer
 
 `node scripts/install.mjs --host <host> --scope <scope>` computes the
-destination roots for the chosen host and scope and stages the package there.
+destination roots for the chosen host and scope. Review the preview, then
+repeat the command with `--confirm <preview-hash>` using the exact hash printed.
 User scope installs for the current user; project scope stages into a project
 (current directory, or `--project <path>`).
 

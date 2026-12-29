@@ -16,6 +16,11 @@
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | string | Stable capability identifier, e.g. `vault-synthesis`. |
+| `name` | string | Display name. |
+| `tier` | string | Workflow role in the registry. |
+| `surfaces` | object | Skill availability and command argument hint or false. |
+| `enhancedBy` | optional array | Additional tools a host may already expose. |
+| `lenses` | optional array | Supported perspectives for the manifest workflow. |
 | `description` | string | When to use the capability — its "use when" trigger. |
 | `portable` | boolean | `true` ships to every host; `false` is Claude-adapter-only. |
 
@@ -29,8 +34,12 @@
   "capabilities": [
     {
       "id": "vault-synthesis",
-      "description": "Use when answering \"what do I know about X\" from the whole vault …",
-      "portable": true
+      "tier": "orchestrator",
+      "name": "Vault synthesis",
+      "description": "Use when answering \"what do I know about X\" from the whole vault — a grounded, cited topic synthesis across all notes regardless of type, with contradictions and gaps named.",
+      "portable": true,
+      "surfaces": { "skill": true, "command": "<topic>" },
+      "enhancedBy": ["companion-bridge"]
     }
   ]
 }

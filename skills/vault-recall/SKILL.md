@@ -16,9 +16,9 @@ Check backends in order and use the first one available:
 
 1. **Optional `companion-vault` CLI** (Companion for Claude Desktop Integrations).
    Run `companion-vault status --no-launch`:
-   - Ready: prefer `companion-vault search`, `related`, `read`, and `research`
-     with curation filters (for example `--curation promoted` for curated context
-     or `--curation inbox` for uncurated clips).
+   - Ready: use `companion-vault search "<topic>" --curation promoted` for
+     curated context. Only search accepts curation filters. Use exact paths
+     for `related`, `read` and `research` (the project's Project.md).
    - Exit code `2`: walk the user through the JSON setup wizard it prints; do
      not retry silently or fall back to inventing vault content.
    - Missing or unreachable: continue to step 2.
@@ -55,8 +55,9 @@ When the user asks to triage or curate incoming clips for this repo:
    - `rejected` for noise or off-topic clips
    Include a one-line rationale per note. Ask for explicit confirmation before
    modifying any vault note; never silently mutate frontmatter.
-4. **Apply and reread.** After confirmation, update only the approved notes and
-   reread each modified note to verify the saved `curation_status`.
+4. **Apply and reread.** After confirmation use
+   `companion-vault curate "<path>" <status>` or the approved CLI property
+   edit. Reread each modified note to verify the saved `curation_status`.
 
 ## Companion bridge (optional)
 
@@ -67,4 +68,4 @@ otherwise follow the CLI steps above. Never require them.
 - Recall search: `vault_search` query=<topic> — replaces the initial `search` call.
 - Related context: `related_notes` path=<path>, limit 15 — widens beyond direct search hits.
 - Full read: `note_read` path=<path> — replaces the `read` call.
-- Inbox scan: `frontmatter_query` curation_status=inbox — locates uncurated clips.
+- Inbox scan: `frontmatter_query` with `{"field":"curation_status","value":"inbox"}`. Follow nextCursor as cursor until exhausted.

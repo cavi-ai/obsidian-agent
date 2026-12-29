@@ -2,7 +2,7 @@
 
 Codex uses the canonical `.codex-plugin/plugin.json` ingestion contract and the
 portable workflows at plugin-root-relative `./skills/`. The preview-first
-installer stages a self-contained package with exactly the 26 capabilities
+installer stages a self-contained package with exactly the capabilities
 marked `portable: true` at `~/plugins/obsidian-agent` (user) or
 `<project>/plugins/obsidian-agent` (project staging).
 

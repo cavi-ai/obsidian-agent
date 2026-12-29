@@ -9,29 +9,24 @@ same workflow behaves the same way on every host.
 
 ## What it is
 
-The package defines every workflow once in `capabilities.json` and packages it
-per host. There are 26 capabilities in the registry; 21 are portable and run on
-every host, and 5 are Claude-adapter-only workflows that depend on Claude Code
-surfaces (cloud dispatch, HTML artifacts, session capture, scheduled routines,
-and the research workbench). A host never forks a workflow's behavior or adds
-host-specific vault semantics; it only packages or delegates to the canonical
-skill.
+The installer selects the entries marked `portable: true` in
+`capabilities.json`. The Claude adapter also provides cloud dispatch, HTML
+artifacts, scheduled routines and the research workbench. Session capture
+lives in the Claude adapter itself.
 
 ## How it talks to a vault
 
-Obsidian Agent uses the official `obsidian` command-line interface exclusively.
-It does **not** require MCP, Companion for Claude, an Anthropic API key, or
-direct vault-file access. Reads use explicit CLI arguments; writes are
-preview-and-confirm. This is the whole trust boundary — see
-[Vault safety](../guides/vault-safety.md).
+Portable workflows use the official `obsidian` CLI. Skills marked
+`enhancedBy: companion-bridge` can also use tools the host already exposes.
+Preview and confirm edits, then reread the note. See [Vault safety](../guides/vault-safety.md).
 
 ## Independent of Companion for Claude
 
 Obsidian Agent and [Companion for Claude](https://cavi-ai.xyz/docs/companion-for-claude)
 are separate products that can be used together or apart. Companion is an in-vault
-Obsidian plugin with an optional local MCP bridge; Obsidian Agent is a portable,
-CLI-only workflow package. Obsidian Agent never depends on Companion's MCP
-server.
+Obsidian plugin with an optional local MCP bridge. The Claude adapter's
+research workbench needs that bridge to manage typed records. The portable
+source digest compares plain notes using the CLI.
 
 ## Where to go next
 

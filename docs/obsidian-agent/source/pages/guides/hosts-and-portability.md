@@ -11,6 +11,7 @@ must not fork workflow behavior or introduce host-specific vault semantics.
 | Claude Code | Native Claude plugin plus thin compatibility commands | `/obsidian-agent:<command>` |
 | Codex | Native marketplace plugin carrying the portable skills | Ask Codex to use an `obsidian-agent` skill |
 | Agy | Native plugin carrying the portable skills | Ask Agy to use an `obsidian-agent` skill |
+| Antigravity | Native user or workspace skills | Ask Antigravity to use an `obsidian-agent` skill |
 | OpenCode | Native user/project skills | Ask OpenCode to load an `obsidian-agent` skill |
 | OpenClaw | Native user/workspace skills | Ask OpenClaw to use an `obsidian-agent` skill |
 | Hermes Agent | Native user/project skills | Ask Hermes to use an `obsidian-agent` skill |
@@ -19,20 +20,18 @@ must not fork workflow behavior or introduce host-specific vault semantics.
 ## Portable and non-portable capabilities
 
 Every capability declares `portable: true` or `portable: false` in
-`capabilities.json`. All hosts receive the portable capabilities — 21 of the 26.
+`capabilities.json`. All hosts receive the portable capabilities.
 
-The remaining 5 are Claude-adapter-only because they depend on Claude Code
-surfaces:
+The Claude adapter also provides these workflows.
 
 - `cloud-reply` — dispatched cloud Claude Code sessions.
 - `note-to-artifact` — self-contained HTML artifacts.
-- `session-to-note` — capturing a Claude session into the vault.
+- `session-to-note` — session capture supplied directly by the adapter.
 - `vault-routines` — scheduling recurring vault work.
-- `research-workbench` — the typed research-record project workflow.
+- `research-workbench` — typed projects through Companion's research tools.
 
 Claude retains thin compatibility commands for the Claude-only workflows that
-declare one. They are marked `portable: false` and are never advertised as
-portable to other hosts.
+declare one. The installer excludes adapter-only workflows from portable packages.
 
 ## The portability contract
 

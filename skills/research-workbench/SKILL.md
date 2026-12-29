@@ -6,51 +6,71 @@ portable: false
 
 # Research workbench
 
-> **Claude adapter only.** The typed `research_*` record API has no equivalent
-> in the official Obsidian CLI. Keep this skill out of universal capability
-> lists and move it with its owning research tools into the dedicated Claude
-> adapter. Use `obsidian-agent:source-digest` for portable plain-note research.
-
-Preserve continuity from research question through an evidence-backed outline.
+Use Companion's advertised tools in the Claude adapter. For portable plain
+notes use `obsidian-agent:source-digest`.
 
 **REQUIRED SUB-SKILL:** obsidian-agent:vault-grounding
 
-## Process
+## Start or resume
 
-1. **Project** — identify the active `research-project`; if none exists, offer
-   `research_project_create` with a focused question.
-2. **Source** — import source material with `research_source_import`; preserve
-   readable content and its computed fingerprint.
-3. **Evidence** — capture an exact excerpt and locator with
-   `research_evidence_capture`, then use `research_evidence_review` before
-   treating it as trusted.
-4. **Claim** — use `research_claim_create` to keep supporting, challenging, and
-   contextual relations distinct.
-5. **Link** — attach further evidence to an existing claim with
-   `research_claim_link`, choosing `supports`, `challenges`, or `contextualizes`
-   deliberately; the relation is not decoration, it is what the audit and the
-   outline read.
-6. **Audit** — run `research_audit`; surface stale fingerprints, missing
-   locators, broken references, unreviewed evidence, and unsupported claims.
-7. **Outline** — use `research_outline_generate`; include only reviewed,
-   locatable, non-stale evidence as trusted support.
+Run only requested stages. Preview writes and get approval. Check the
+available tools first. If a required tool or schema is missing, identify it
+and stop that step. Read the selected Project.md with `note_read` and
+`research_project_read`. For a new project call `research_project_create`
+with title, question and a vault-relative folder. Keep the returned path.
+All research_* arguments for records take exact vault paths including .md.
+Use the returned paths, never guessed filenames or shortened previews.
 
-## Hard requirements
+## Register subquestions
 
-- Use research tools instead of hand-editing canonical research records.
-- Never present proposed, rejected, stale, disconnected, or unsupported material
-  as trusted support.
-- Ask before material vault writes and report the records created or updated.
-- Run only the stages needed for the user's request, then name the next useful
-  stage.
-- If a required tool is unavailable, identify it and stop rather than fabricate
-  state.
+Check `ontology_get` for research-question. Use typed `note_create` once
+per distinct question. Substitute the actual project path in this example.
 
-## Common mistakes
+```json
+{
+  "type": "research-question",
+  "title": "Q1 Seasonal effect",
+  "properties": {
+    "project": "[[Research/Estuary/Project.md]]",
+    "question": "Does salinity differ between wet and dry seasons at matched tides?",
+    "status": "open"
+  },
+  "content": "## Comparison\n\nMatch tide and station across seasons.\n\n## Competing explanation\n\nCheck whether a change in sampling depth explains the difference."
+}
+```
 
-- Hand-editing a research record instead of using the `research_*` tool that owns it.
-- Treating captured evidence as trusted before `research_evidence_review`.
-- Generating an outline without running `research_audit` first, so stale
-  fingerprints and broken references reach the draft.
-- Recording every relation as `supports` because it is the default-looking option.
-- Inventing project state when a `research_*` tool is unavailable instead of stopping.
+Project and optional about each take **one quoted wikilink string**.
+Link about only to a record verified in this project. Omit folder. Companion
+supplies the heading and question. Keep track IDs, scope, units, assumptions,
+evidence gaps and what would change the answer in the body as relevant.
+Preserve unresolved alternatives. Avoid empty headings and repeated text.
+
+Read back the first note and verify the change in counts.questions and
+counts.issues before continuing. Recheck after each batch. The paths list
+can omit entries. Run `research_audit` on discrepancies and report exact
+paths. Never patch protected fields, overwrite, move or recreate a failed
+record to bypass a refusal.
+
+## Build the argument
+
+1. Call `research_source_import` with project, original title (keep colons)
+   and source_kind. For web supply url and omit captured_text for automatic
+   capture. For vault read the clip in full, supply asset as its path and
+   captured_text as the exact text. Check kind, path and capture status.
+   Reuse duplicates. Verify the text and fingerprint in the saved note.
+   Treat metadata, speculation and enrichment as leads.
+2. Use `research_evidence_capture` with project, source, title, exact excerpt
+   and paired locator_kind and locator_value. Keep review_state proposed.
+   Add missing locators via `research_evidence_locate` with evidence and
+   both locator fields. Use `research_evidence_review` with evidence and
+   review_state reviewed or rejected only after a human check.
+3. Use `research_claim_create` with project, title and proposition. Separate
+   supports, challenges and contextualizes as arrays of evidence paths.
+   Add a relation with `research_claim_link` (project, claim, evidence,
+   relation). Record the user's decision with `research_claim_review`
+   (claim, review_state and optional limitation).
+4. Run `research_audit` with project. Resolve broken references, stale
+   fingerprints, missing locators and unsupported claims. Pass project and
+   a claims array of reviewed, supported paths to `research_outline_generate`.
+   Reread changed notes and report verified counts, remaining issues and
+   the next useful step.

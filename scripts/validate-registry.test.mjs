@@ -1,9 +1,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { validate } from "./validate-registry.mjs";
+import { HOSTS, parseArguments } from "./install.mjs";
+
+test("the published catalog, capability example and install arguments match their owners", () => {
+  const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const reference = (name) => read("docs/obsidian-agent/source/pages/reference/" + name + ".md");
+  const { capabilities } = JSON.parse(read("capabilities.json"));
+  const catalog = reference("command-catalog");
+  for (const { id, portable } of capabilities) {
+    const rows = catalog.split("\n").filter((line) => line.startsWith("| `" + id + "` |"));
+    assert.equal(rows.length, 1, id);
+    assert.equal(rows[0].includes("**Claude-only.**"), !portable, id);
+  }
+  const example = JSON.parse(reference("capability-manifest").split("```json")[1].split("```")[0]);
+  for (const entry of example.capabilities) assert.deepEqual(entry, capabilities.find(({ id }) => id === entry.id));
+  const cli = reference("cli");
+  const hostRow = cli.split("\n").find((line) => line.startsWith("| `--host`"));
+  assert.deepEqual(hostRow.split("|")[2].replaceAll("`", "").trim().split(", ").sort(), [...HOSTS].sort());
+  const args = cli.split("node scripts/install.mjs ")[1].split("\n")[0].replaceAll(/[\[\]]/g, "").replace("<host>", HOSTS[0]).replace("<scope>", "project");
+  assert.equal(parseArguments(args.split(" ")).confirm, "<preview-hash>");
+});
 
 const OK_ROOT = {
   plugin: "obsidian-agent",

@@ -1,14 +1,14 @@
 # Running workflows
 
 A workflow is a capability from the registry. You invoke it the way your host
-invokes any skill; the workflow then reads or edits the vault through the
-official CLI.
+invokes any skill. Portable workflows use the official CLI and can use
+advertised Companion tools where indicated.
 
 ## Invocation per host
 
 - **Claude Code** — a slash command: `/obsidian-agent:<capability>`, optionally
   with an instruction, e.g. `/obsidian-agent:task-harvester`.
-- **Codex, Agy, OpenCode, OpenClaw, Hermes Agent, AgentSkills** — ask the host to use or activate the
+- **Codex, Agy, Antigravity, OpenCode, OpenClaw, Hermes Agent, AgentSkills** — ask the host to use or activate the
   named `obsidian-agent` skill. The host loads the same canonical skill.
 
 Portable capabilities behave identically across hosts; only invocation differs.
@@ -24,7 +24,9 @@ workflows preview changes and confirm before writing.
 The registry groups into a few recurring jobs:
 
 - **Synthesis** — answer questions and surface structure from the whole vault:
-  `vault-synthesis`, `connection-finder`, `source-digest`.
+  `vault-recall`, `vault-synthesis`, `connection-finder`, `source-digest`.
+- **Research** — use `research-workbench` in the Claude adapter with Companion's
+  bridge to register questions, import sources and audit evidence.
 - **Advisor** — propose and rank work by a chosen lens (roadmap, backlog,
   content plan, research agenda, risk register, infra): the `manifest` family.
 - **Note hygiene** — keep the vault clean: `dedup-merge`,

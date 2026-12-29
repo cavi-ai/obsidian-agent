@@ -49,4 +49,4 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Select candidates: `vault_search` query=<topic> type=source — replaces the property/tag search in step 2.
+- For a topic, use `vault_search` with query and the observed type or tag. For all notes of one type, page through `frontmatter_query` with field type and the exact value. Keep explicitly selected paths.

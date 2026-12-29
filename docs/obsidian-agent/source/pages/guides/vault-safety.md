@@ -1,12 +1,12 @@
 # Vault safety
 
-Obsidian Agent's safety model is small on purpose: everything goes through the
-official Obsidian CLI, and edits are always preview-and-confirm.
+Preview and confirm edits on every supported backend.
 
 ## The trust boundary
 
-- **CLI only.** Every read and write uses explicit official `obsidian` CLI
-  arguments. The package never touches vault files directly.
+- **Vault access.** Portable skills use the official CLI. Where declared, they
+  can also use available Companion tools. Keep managed research records out
+  of generic edits and batch normalization.
 - **No escape hatch.** The portable core does not use `obsidian eval`, and it
   does not depend on Companion for Claude's local MCP server.
 - **No credentials.** It needs no Anthropic API key and stores no secrets.

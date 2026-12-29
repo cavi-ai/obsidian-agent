@@ -37,8 +37,9 @@ there before changing anything.
    values) and confirm it with the user — don't impose one silently.
 4. **Find the gaps.** List notes missing required fields or using off-schema
    values. Show this before editing.
-5. **Preview an operation list.** For every note, show each property name,
-   current value, proposed value, and type. Omitted properties remain untouched.
+5. **Preview each change.** Show note, key, current and proposed values.
+   Map CLI types explicitly (string → text, string[] → list, boolean →
+   checkbox). Leave unsupported types, managed records and omitted keys alone.
 6. **Apply in approved batches.** Use
    `obsidian vault=<vault> property:set path=<path> name=<name> value=<value> type=<type>`.
    Use `obsidian vault=<vault> property:remove path=<path> name=<name>` only

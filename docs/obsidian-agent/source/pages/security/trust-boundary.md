@@ -5,16 +5,17 @@ the boundary precisely.
 
 ## What it uses
 
-- **The official Obsidian CLI, and only that.** Every read and write is an
-  explicit official `obsidian` CLI call.
+- Portable skills use the official Obsidian CLI. Where declared, they can use
+  Companion tools exposed by the host. Vault recall can also use the configured
+  `companion-vault` command.
+- The Claude adapter's research workbench needs the Companion bridge. Its
+  write tools require write access. Stop if a requested operation is denied.
 
 ## What it never uses
 
-- **No direct vault-file access.** It does not read or write vault files outside
-  the CLI.
+- **No direct vault-file access** by the portable core.
 - **No `obsidian eval` escape hatch** in the portable core.
-- **No MCP.** It does not require or depend on Companion for Claude's local MCP
-  server.
+- **No bundled MCP configuration.** The portable core works without a bridge.
 - **No Anthropic API key** and no stored credentials or secrets.
 - **No network access to your vault contents** beyond what a workflow you invoke
   explicitly does.
