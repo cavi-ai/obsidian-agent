@@ -12,6 +12,7 @@ adapter alone. Workflows that edit notes follow the preview-and-confirm rules in
 | `vault-synthesis` | Answer "what do I know about X" across the whole vault — a grounded, cited synthesis that names contradictions and gaps. |
 | `connection-finder` | Surface non-obvious relationships between notes that are not linked yet. Read-only; it proposes and explains, it does not edit. |
 | `source-digest` | Compare notes typed or tagged as sources or papers into an evidence or comparison table. |
+| `vault-recall` | Find and verify relevant vault notes for a project, then propose clip curation if requested. |
 
 ## Advisor
 
@@ -64,4 +65,4 @@ adapter alone. Workflows that edit notes follow the preview-and-confirm rules in
 | Capability | What it does |
 | --- | --- |
 | `vault-grounding` | Shared sub-skill carrying the honesty rules for citing, linking, tagging, and writing in a vault. Invoked by other workflows. |
-| `research-workbench` | **Claude-only.** Run a formal research project on typed records — sources, evidence with locators, supported claims, and provenance audits. |
+| `research-workbench` | **Claude-only.** Use Companion's typed tools to register questions, import sources, review evidence and claims, audit provenance and generate an outline. |

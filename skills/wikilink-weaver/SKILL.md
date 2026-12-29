@@ -49,5 +49,5 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Get the vocabulary of paths: `related_notes` path=<path>, limit 15 — replaces the full `files ext=md` candidate scan in step 1.
+- Page through `list_titles` with each nextCursor as cursor for the full vocabulary. Use `related_notes` with a path and limit 15 only to rank candidates.
 - Check what's already linked: `get_backlinks` and `get_outgoing_links` path=<path> — replaces the `links`/`backlinks` calls in step 3.

@@ -45,4 +45,4 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Find what changed: `list_recent` — replaces the `files ext=md` + per-file `file` modified-check loop in step 2.
+- Use `list_recent` with `{"limit":100}`. Filter by modification time. If all 100 fall inside the window, complete step 2 via the CLI before claiming full coverage.

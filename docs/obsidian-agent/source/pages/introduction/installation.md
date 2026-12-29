@@ -23,15 +23,17 @@ Install the native plugin from the CAVI marketplace:
 
 Claude also keeps thin compatibility commands for the Claude-only workflows.
 
-## Codex, Agy, OpenCode, OpenClaw, Hermes Agent, and AgentSkills
+## Codex, Agy, Antigravity, OpenCode, OpenClaw, Hermes Agent, and AgentSkills
 
 Clone the repository and stage a host-specific package with the installer. Every
 command is a **dry run** by default — it prints every destination and a
-content-bound plan, and changes nothing until you pass `--confirm`:
+content-bound plan. Apply a reviewed plan by repeating its command with
+`--confirm <preview-hash>` using the printed hash.
 
 ```sh
 node scripts/install.mjs --host codex --scope user
 node scripts/install.mjs --host agy --scope user
+node scripts/install.mjs --host antigravity --scope user
 node scripts/install.mjs --host opencode --scope project --project /path/to/project
 node scripts/install.mjs --host openclaw --scope user
 node scripts/install.mjs --host hermes --scope user

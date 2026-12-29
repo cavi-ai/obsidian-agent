@@ -41,4 +41,4 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Surface key concepts: `related_notes` path=<path>, limit 15 — replaces the per-concept search in step 3.
+- Supplement the per-concept search with `related_notes` using the source path and limit 15.
