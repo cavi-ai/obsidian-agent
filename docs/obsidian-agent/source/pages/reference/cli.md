@@ -24,8 +24,8 @@ node scripts/install.mjs --host <host> --scope <scope> [--project <path>] [--con
 | `--host` | `claude`, `codex`, `agy`, `antigravity`, `opencode`, `openclaw`, `hermes`, `agentskills` | Target host to stage. Required. |
 | `--scope` | `user`, `project` | Install for the user, or stage into a project. Required. |
 | `--project` | absolute path | Project root for `--scope project`. Defaults to the current directory. |
-| `--dry-run` | flag | Preview destinations, the default. |
-| `--confirm` | exact preview hash | Apply the matching plan. |
+| `--dry-run` | flag | Preview destinations. This is the default when `--confirm` is omitted. |
+| `--confirm` | exact preview hash | Apply the matching plan. Takes precedence over `--dry-run` in either flag order. |
 
 Review the destination and file list in the preview. Repeat the same command
 with `--confirm <preview-hash>` to stage the reviewed package.

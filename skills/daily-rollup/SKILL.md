@@ -45,4 +45,4 @@ If tools from the `obsidian-vault` MCP server are available (Claude Code
 shows them as `mcp__obsidian-vault__<tool>`), use them for the steps below;
 otherwise follow the CLI steps above. Never require them.
 
-- Use `list_recent` with `{"limit":100}`. Filter by modification time. If all 100 fall inside the window, complete step 2 via the CLI before claiming full coverage.
+- Use `list_recent` with `{"limit":100}`. If it returns 100 notes, complete step 2 via the CLI unless the results are ordered newest first by modification time and the oldest note was modified before the window starts. Filter by modification time after checking coverage.
